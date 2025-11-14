@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.StudentDashboardController" styleClass="root-pane">
+    
+    <!-- Top Navigation Bar -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="30" bottom="15" left="30"/>
+            </padding>
+            
+            <Label text="🏠 Hostel Management" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="studentNameLabel" text="👤 Student" styleClass="user-badge"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.2">
+            
+            <!-- Sidebar Menu -->
+            <VBox styleClass="sidebar" spacing="5">
+                <padding>
+                    <Insets top="20" right="0" bottom="20" left="0"/>
+                </padding>
+                
+                <Button text="📊 Overview" onAction="#showOverview" 
+                       styleClass="menu-item" maxWidth="Infinity"/>
+                <Button text="🛏️ Room Details" onAction="#showRoom" 
+                       styleClass="menu-item" maxWidth="Infinity"/>
+                <Button text="📝 Apply Outpass" onAction="#showOutpass" 
+                       styleClass="menu-item" maxWidth="Infinity"/>
+                <Button text="💰 View Fees" onAction="#showFees" 
+                       styleClass="menu-item" maxWidth="Infinity"/>
+            </VBox>
+            
+            <!-- Main Content Area -->
+            <StackPane fx:id="contentArea" styleClass="main-content">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+            </StackPane>
+            
+        </SplitPane>
+    </center>
+    
+</BorderPane>

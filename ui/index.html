@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="logo-section">
+                <div class="logo-icon">🏠</div>
+                <h1>Hostel Management System</h1>
+                <p>Manage your hostel operations efficiently</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchLoginTab('warden')">Warden Login</button>
+                <button class="tab-btn" onclick="switchLoginTab('student')">Student Login</button>
+            </div>
+
+            <!-- Warden Login Form -->
+            <div id="wardenLoginForm" class="login-form active">
+                <h2>Warden Portal</h2>
+                <div class="form-group">
+                    <label for="wardenUsername">Username</label>
+                    <input type="text" id="wardenUsername" placeholder="Enter username" value="warden">
+                </div>
+                <div class="form-group">
+                    <label for="wardenPassword">Password</label>
+                    <input type="password" id="wardenPassword" placeholder="Enter password" value="1234">
+                </div>
+                <button class="btn btn-primary" onclick="wardenLogin()">Login as Warden</button>
+                <div class="login-hint">Default: warden / 1234</div>
+            </div>
+
+            <!-- Student Login Form -->
+            <div id="studentLoginForm" class="login-form">
+                <h2>Student Portal</h2>
+                <div class="form-group">
+                    <label for="studentAdmission">Admission Number</label>
+                    <input type="text" id="studentAdmission" placeholder="Enter admission number" value="ADM001">
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword" placeholder="Enter password" value="pass123">
+                </div>
+                <button class="btn btn-primary" onclick="studentLogin()">Login as Student</button>
+                <div class="login-hint">Sample: ADM001 / pass123</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warden Dashboard -->
+    <div id="wardenDashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">🏠</span>
+                <span>Hostel Management</span>
+            </div>
+            <div class="nav-user">
+                <span class="user-badge">👤 Warden</span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <ul class="menu">
+                    <li class="menu-item active" onclick="showWardenSection('overview')">
+                        <span class="menu-icon">📊</span>
+                        <span>Overview</span>
+                    </li>
+                    <li class="menu-item" onclick="showWardenSection('allocateRoom')">
+                        <span class="menu-icon">🛏️</span>
+                        <span>Allocate Room</span>
+                    </li>
+                    <li class="menu-item" onclick="showWardenSection('attendance')">
+                        <span class="menu-icon">✓</span>
+                        <span>Mark Attendance</span>
+                    </li>
+                    <li class="menu-item" onclick="showWardenSection('outpass')">
+                        <span class="menu-icon">📝</span>
+                        <span>Manage Outpass</span>
+                    </li>
+                    <li class="menu-item" onclick="showWardenSection('students')">
+                        <span class="menu-icon">👥</span>
+                        <span>View Students</span>
+                    </li>
+                    <li class="menu-item" onclick="showWardenSection('rooms')">
+                        <span class="menu-icon">🚪</span>
+                        <span>Room Status</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="wardenOverview" class="content-section active">
+                    <h2 class="section-title">Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🛏️</div>
+                            <div class="stat-info">
+                                <h3 id="totalRooms">0</h3>
+                                <p>Total Rooms</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-info">
+                                <h3 id="pendingOutpasses">0</h3>
+                                <p>Pending Outpasses</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-info">
+                                <h3 id="todayAttendance">0%</h3>
+                                <p>Today's Attendance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <h3>Recent Activities</h3>
+                        <div id="recentActivities" class="activity-list">
+                            <!-- Activities will be added dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Allocate Room Section -->
+                <section id="wardenAllocateRoom" class="content-section">
+                    <h2 class="section-title">Allocate Room</h2>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="allocateStudentNo">Student Admission Number</label>
+                            <input type="text" id="allocateStudentNo" placeholder="e.g., ADM001">
+                        </div>
+                        <div class="form-group">
+                            <label for="allocateRoomNo">Room Number</label>
+                            <input type="number" id="allocateRoomNo" placeholder="e.g., 101">
+                        </div>
+                        <button class="btn btn-primary" onclick="allocateRoom()">Allocate Room</button>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>Available Rooms</h3>
+                        <div id="availableRoomsList" class="room-grid">
+                            <!-- Available rooms will be listed here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="wardenAttendance" class="content-section">
+                    <h2 class="section-title">Mark Attendance</h2>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="attendanceStudentNo">Student Admission Number</label>
+                            <input type="text" id="attendanceStudentNo" placeholder="e.g., ADM001">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="attendanceStatus" value="present" checked>
+                                    <span>Present</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="attendanceStatus" value="absent">
+                                    <span>Absent</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="markAttendance()">Mark Attendance</button>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>Attendance History</h3>
+                        <div id="attendanceHistory" class="table-container">
+                            <!-- Attendance history will be shown here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Outpass Section -->
+                <section id="wardenOutpass" class="content-section">
+                    <h2 class="section-title">Manage Outpass Applications</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchOutpassTab('pending')">Pending</button>
+                        <button class="tab-btn" onclick="switchOutpassTab('approved')">Approved</button>
+                        <button class="tab-btn" onclick="switchOutpassTab('rejected')">Rejected</button>
+                    </div>
+
+                    <div id="pendingOutpassList" class="outpass-list active">
+                        <!-- Pending outpasses will be listed here -->
+                    </div>
+
+                    <div id="approvedOutpassList" class="outpass-list">
+                        <!-- Approved outpasses will be listed here -->
+                    </div>
+
+                    <div id="rejectedOutpassList" class="outpass-list">
+                        <!-- Rejected outpasses will be listed here -->
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="wardenStudents" class="content-section">
+                    <h2 class="section-title">All Students</h2>
+                    <div class="search-box">
+                        <input type="text" id="studentSearch" placeholder="Search by name or admission number..." onkeyup="searchStudents()">
+                    </div>
+                    <div id="studentsList" class="table-container">
+                        <!-- Students list will be shown here -->
+                    </div>
+                </section>
+
+                <!-- Rooms Section -->
+                <section id="wardenRooms" class="content-section">
+                    <h2 class="section-title">Room Status</h2>
+                    <div id="roomsList" class="room-grid">
+                        <!-- Rooms will be listed here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">🏠</span>
+                <span>Hostel Management</span>
+            </div>
+            <div class="nav-user">
+                <span class="user-badge" id="studentNameBadge">👤 Student</span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <ul class="menu">
+                    <li class="menu-item active" onclick="showStudentSection('overview')">
+                        <span class="menu-icon">📊</span>
+                        <span>Overview</span>
+                    </li>
+                    <li class="menu-item" onclick="showStudentSection('room')">
+                        <span class="menu-icon">🛏️</span>
+                        <span>Room Details</span>
+                    </li>
+                    <li class="menu-item" onclick="showStudentSection('attendance')">
+                        <span class="menu-icon">✓</span>
+                        <span>My Attendance</span>
+                    </li>
+                    <li class="menu-item" onclick="showStudentSection('outpass')">
+                        <span class="menu-icon">📝</span>
+                        <span>Apply Outpass</span>
+                    </li>
+                    <li class="menu-item" onclick="showStudentSection('fees')">
+                        <span class="menu-icon">💰</span>
+                        <span>View Fees</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                <!-- Student Overview Section -->
+                <section id="studentOverview" class="content-section active">
+                    <h2 class="section-title">My Dashboard</h2>
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">👤</div>
+                            <div class="profile-info">
+                                <h3 id="studentNameDisplay">Student Name</h3>
+                                <p id="studentAdmissionDisplay">ADM001</p>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Room Number:</span>
+                                <span class="detail-value" id="studentRoomDisplay">Not Allocated</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Attendance Rate:</span>
+                                <span class="detail-value" id="studentAttendanceDisplay">0%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Days Out:</span>
+                                <span class="detail-value" id="studentDaysOutDisplay">0</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Fee:</span>
+                                <span class="detail-value" id="studentTotalFeeDisplay">₹4100.00</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Final Fee:</span>
+                                <span class="detail-value" id="studentFinalFeeDisplay">₹4100.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="showStudentSection('attendance')">
+                                <span class="action-icon">✓</span>
+                                <span>Mark Attendance</span>
+                            </button>
+                            <button class="action-btn" onclick="showStudentSection('outpass')">
+                                <span class="action-icon">📝</span>
+                                <span>Apply for Outpass</span>
+                            </button>
+                            <button class="action-btn" onclick="showStudentSection('fees')">
+                                <span class="action-icon">💰</span>
+                                <span>View Fees</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Room Section -->
+                <section id="studentRoom" class="content-section">
+                    <h2 class="section-title">Room Details</h2>
+                    <div id="studentRoomDetails" class="info-box">
+                        <!-- Room details will be shown here -->
+                    </div>
+                </section>
+
+                <!-- Student Attendance Section -->
+                <section id="studentAttendance" class="content-section">
+                    <h2 class="section-title">My Attendance</h2>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Mark yourself present today?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="selfAttendance" value="present" checked>
+                                    <span>Yes, I'm Present</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="selfAttendance" value="absent">
+                                    <span>No, I'm Absent</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="markSelfAttendance()">Submit Attendance</button>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>Attendance Summary</h3>
+                        <div id="studentAttendanceStats">
+                            <!-- Attendance stats will be shown here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Outpass Section -->
+                <section id="studentOutpass" class="content-section">
+                    <h2 class="section-title">Apply for Outpass</h2>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="outpassStartDate">Start Date</label>
+                            <input type="date" id="outpassStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="outpassEndDate">End Date</label>
+                            <input type="date" id="outpassEndDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="outpassReason">Reason</label>
+                            <textarea id="outpassReason" rows="4" placeholder="Enter reason for outpass..."></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="applyOutpass()">Submit Application</button>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>My Outpass Applications</h3>
+                        <div id="studentOutpassList">
+                            <!-- Outpass applications will be shown here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Fees Section -->
+                <section id="studentFees" class="content-section">
+                    <h2 class="section-title">Fee Details</h2>
+                    <div id="studentFeeDetails" class="info-box">
+                        <!-- Fee details will be shown here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

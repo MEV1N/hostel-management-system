@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System - Java Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .highlight-box {
+            background-color: #fffbcc;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #d68910;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        table th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .feature-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .feature-item strong {
+            color: #2c3e50;
+        }
+
+        .checkmark {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>📑 Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#fee-calculation">Fee Calculation</a></li>
+                <li><a href="#persistence">Persistence</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#usage">Usage</a></li>
+                <li><a href="#build-actions">Build Actions</a></li>
+                <li><a href="#enhancements">Enhancements</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>🏢 Hostel Management System</h1>
+                <p>A comprehensive Java-based solution for managing student accommodations, attendance, and fees</p>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview">
+                <h2>Project Overview</h2>
+                <p>A comprehensive Java-based Hostel Management System designed to manage student accommodations, attendance, outpass requests, and fee calculations. The system supports two user roles: <strong>Warden</strong> and <strong>Student</strong>, with distinct functionalities for each.</p>
+                <div class="highlight-box">
+                    <strong>💡 Note:</strong> This is a Java-only application with file-based persistence. SQL database integration is planned for future versions.
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features">
+                <h2>Features</h2>
+                
+                <h3>👨‍💼 Warden Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <strong>🏠 Room Allocation</strong>
+                        <p>Assign rooms to students with capacity management</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📋 Attendance Management</strong>
+                        <p>Mark student attendance (present/absent)</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>✅ Outpass Approval</strong>
+                        <p>Review and approve/reject student outpass requests</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>💰 Fee Management</strong>
+                        <p>Automatic fee calculation with mess cut based on days out</p>
+                    </div>
+                </div>
+
+                <h3>👨‍🎓 Student Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <strong>🏠 Room Details</strong>
+                        <p>View allocated room information</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>📝 Attendance Marking</strong>
+                        <p>Self-mark attendance (optional simulation)</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>🚪 Outpass Application</strong>
+                        <p>Request outpass with minimum 7-day threshold for mess cut eligibility</p>
+                    </div>
+                    <div class="feature-item">
+                        <strong>💵 Fee Tracking</strong>
+                        <p>View current fees and mess cut calculations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Architecture Section -->
+            <section id="architecture">
+                <h2>Technical Architecture</h2>
+                
+                <h3>Project Structure</h3>
+                <pre>hostel-management-system/
+├── src/
+│   ├── models/
+│   │   ├── Student.java          # Student data model
+│   │   ├── Room.java             # Room data model
+│   │   ├── Outpass.java          # Outpass request model
+│   │   └── Attendance.java       # Attendance record model
+│   ├── managers/
+│   │   ├── WardenManager.java    # Warden operations
+│   │   └── StudentManager.java   # Student operations
+│   ├── persistence/
+│   │   └── DataManager.java      # Data persistence layer
+│   ├── utils/
+│   │   └── FeeCalculator.java    # Fee calculation logic
+│   └── HostelManagementApp.java  # Main application entry point
+├── data/                          # Data storage directory (auto-created)
+│   ├── students.dat
+│   ├── rooms.dat
+│   ├── outpass.dat
+│   └── attendance.dat
+└── README.md                      # Documentation</pre>
+
+                <h3>Core Components</h3>
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Student.java</strong></td>
+                        <td>Stores student information including admission number, name, password, room allocation, days out, and fee details</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Room.java</strong></td>
+                        <td>Manages room information with capacity and occupancy tracking</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Outpass.java</strong></td>
+                        <td>Handles outpass requests with status tracking (PENDING, APPROVED, REJECTED)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Attendance.java</strong></td>
+                        <td>Records attendance with date and presence status</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WardenManager.java</strong></td>
+                        <td>Implements warden operations including room allocation, attendance marking, outpass approval/rejection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>StudentManager.java</strong></td>
+                        <td>Implements student operations including room viewing, outpass application, fee viewing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DataManager.java</strong></td>
+                        <td>Handles all data persistence using Java serialization with automatic loading and saving</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FeeCalculator.java</strong></td>
+                        <td>Calculates mess fees with base fee and daily cut logic</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Fee Calculation Section -->
+            <section id="fee-calculation">
+                <h2>Fee Calculation Logic</h2>
+                
+                <h3>Mess Fee Structure</h3>
+                <ul>
+                    <li><strong>Base Fee:</strong> ₹4100 per month</li>
+                    <li><strong>Mess Cut Threshold:</strong> 7 days minimum</li>
+                    <li><strong>Daily Cut Amount:</strong> ₹136 per day</li>
+                </ul>
+
+                <h3>Calculation Examples</h3>
+                <div class="highlight-box">
+                    <strong>Example 1: Student out for 10 days</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Fee cut = 10 × 136 = ₹1360</li>
+                        <li>Final fee = 4100 - 1360 = <strong>₹2740</strong></li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <strong>Example 2: Student out for 5 days (less than threshold)</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>No mess cut applied (below 7-day threshold)</li>
+                        <li>Final fee = <strong>₹4100</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Data Persistence Section -->
+            <section id="persistence">
+                <h2>Data Persistence</h2>
+                
+                <h3>Current Implementation</h3>
+                <ul>
+                    <li><strong>Format:</strong> Java Object Serialization (.dat files)</li>
+                    <li><strong>Location:</strong> <code>data/</code> directory (auto-created)</li>
+                    <li><strong>Files:</strong>
+                        <ul>
+                            <li><code>students.dat</code> - All student records</li>
+                            <li><code>rooms.dat</code> - All room records</li>
+                            <li><code>outpass.dat</code> - All outpass applications</li>
+                            <li><code>attendance.dat</code> - All attendance records</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Future SQL Integration</h3>
+                <p>The DataManager class is designed to support SQL integration:</p>
+                <ul>
+                    <li>Replace serialization methods with SQL queries</li>
+                    <li>Maintain the same public interface</li>
+                    <li>Support for databases like MySQL, PostgreSQL, or SQLite</li>
+                    <li>No changes required to manager or model classes</li>
+                </ul>
+            </section>
+
+            <!-- Credentials Section -->
+            <section id="credentials">
+                <h2>Default Credentials</h2>
+                
+                <h3>👨‍💼 Warden Login</h3>
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td>Username</td>
+                        <td><code>warden</code></td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td><code>1234</code></td>
+                    </tr>
+                </table>
+
+                <h3>👨‍🎓 Sample Students</h3>
+                <table>
+                    <tr>
+                        <th>Admission No</th>
+                        <th>Password</th>
+                        <th>Name</th>
+                    </tr>
+                    <tr>
+                        <td>ADM001</td>
+                        <td><code>pass123</code></td>
+                        <td>Raj Kumar</td>
+                    </tr>
+                    <tr>
+                        <td>ADM002</td>
+                        <td><code>pass456</code></td>
+                        <td>Priya Singh</td>
+                    </tr>
+                    <tr>
+                        <td>ADM003</td>
+                        <td><code>pass789</code></td>
+                        <td>Amit Patel</td>
+                    </tr>
+                </table>
+
+                <h3>🏠 Sample Rooms</h3>
+                <p>Rooms 101-110 with capacity of 2 students each</p>
+            </section>
+
+            <!-- Usage Section -->
+            <section id="usage">
+                <h2>How to Run</h2>
+                
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Java Development Kit (JDK) 8 or higher</li>
+                    <li>Command line/Terminal access</li>
+                </ul>
+
+                <h3>Compilation</h3>
+                <pre>cd hostel-management-system
+javac -d bin src/**/*.java src/*.java</pre>
+
+                <h3>Execution</h3>
+                <pre>java -cp bin HostelManagementApp</pre>
+
+                <h3>Alternative (Single Command)</h3>
+                <pre>javac src/**/*.java src/*.java && java -cp src HostelManagementApp</pre>
+
+                <h3>Warden Operations</h3>
+                <ol>
+                    <li>Login with username: <code>warden</code> and password: <code>1234</code></li>
+                    <li>Select "Allocate Room" to assign rooms to students</li>
+                    <li>Select "Mark Attendance" to record student presence</li>
+                    <li>Select "View Pending Outpass" to see outpass requests</li>
+                    <li>Select "Approve Outpass" or "Reject Outpass" to manage requests</li>
+                    <li>Select "View All Students" to see complete student list</li>
+                </ol>
+
+                <h3>Student Operations</h3>
+                <ol>
+                    <li>Login with admission number (e.g., ADM001) and password (e.g., pass123)</li>
+                    <li>Select "View Room Details" to see allocated room</li>
+                    <li>Select "Apply for Outpass" with dates and reason</li>
+                    <li>Select "View Fees" to check current fee status</li>
+                    <li>Select "View Outpass Status" to track applications</li>
+                </ol>
+            </section>
+
+            <!-- Build Actions Section -->
+            <section id="build-actions">
+                <h2>Build Actions Completed</h2>
+                
+                <h3>Phase 1: Core Data Models <span class="checkmark">✅</span></h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Created Student.java with serializable attributes (admission number, name, password, room allocation, days out, fees)</li>
+                    <li><span class="checkmark">✅</span> Created Room.java with room number, capacity, and occupancy tracking</li>
+                    <li><span class="checkmark">✅</span> Created Outpass.java with request details and status management (PENDING, APPROVED, REJECTED)</li>
+                    <li><span class="checkmark">✅</span> Created Attendance.java with date and presence status tracking</li>
+                    <li><span class="checkmark">✅</span> Implemented Serializable interface for all models to support file-based persistence</li>
+                </ul>
+
+                <h3>Phase 2: Utilities and Persistence Layer <span class="checkmark">✅</span></h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Implemented FeeCalculator.java with complete mess fee calculation logic</li>
+                    <li><span class="checkmark">✅</span> Built DataManager.java with Java serialization-based persistence</li>
+                    <li><span class="checkmark">✅</span> Implemented data directory auto-creation</li>
+                    <li><span class="checkmark">✅</span> Added sample data initialization for testing</li>
+                </ul>
+
+                <h3>Phase 3: Business Logic Managers <span class="checkmark">✅</span></h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Implemented WardenManager.java with complete warden operations</li>
+                    <li><span class="checkmark">✅</span> Implemented StudentManager.java with complete student operations</li>
+                    <li><span class="checkmark">✅</span> Integrated fee calculation with outpass approval workflow</li>
+                    <li><span class="checkmark">✅</span> Added comprehensive input validation and error handling</li>
+                </ul>
+
+                <h3>Phase 4: Main Application and Menu System <span class="checkmark">✅</span></h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Created HostelManagementApp.java with menu-driven interface</li>
+                    <li><span class="checkmark">✅</span> Implemented dual authentication system (Warden and Student)</li>
+                    <li><span class="checkmark">✅</span> Built role-specific menu systems</li>
+                    <li><span class="checkmark">✅</span> Integrated all managers and models into cohesive application</li>
+                </ul>
+
+                <h3>Phase 5: Documentation <span class="checkmark">✅</span></h3>
+                <ul>
+                    <li><span class="checkmark">✅</span> Created comprehensive README.md with project overview</li>
+                    <li><span class="checkmark">✅</span> Documented all features, components, and architecture</li>
+                    <li><span class="checkmark">✅</span> Provided usage examples and compilation instructions</li>
+                    <li><span class="checkmark">✅</span> Created HTML documentation page (index.html) for web-based reference</li>
+                </ul>
+            </section>
+
+            <!-- Future Enhancements Section -->
+            <section id="enhancements">
+                <h2>Future Enhancements</h2>
+                
+                <h3>🗄️ SQL Database Integration</h3>
+                <ul>
+                    <li>Replace DataManager serialization with SQL queries</li>
+                    <li>Support for MySQL, PostgreSQL, or SQLite</li>
+                    <li>Connection pooling for better performance</li>
+                    <li>Transaction management for data consistency</li>
+                </ul>
+
+                <h3>🎯 Additional Features</h3>
+                <ul>
+                    <li>Email notifications for outpass approval/rejection</li>
+                    <li>Hostel fee payment tracking</li>
+                    <li>Complaint management system</li>
+                    <li>Visitor management</li>
+                    <li>Leave management</li>
+                    <li>Report generation (attendance, fees, etc.)</li>
+                </ul>
+
+                <h3>🔒 Security Enhancements</h3>
+                <ul>
+                    <li>Password hashing and encryption</li>
+                    <li>Role-based access control (RBAC)</li>
+                    <li>Audit logging</li>
+                    <li>Session management</li>
+                </ul>
+            </section>
+
+            <!-- Troubleshooting Section -->
+            <section id="troubleshooting">
+                <h2>Troubleshooting</h2>
+                
+                <h3>Data Not Persisting</h3>
+                <ul>
+                    <li>Ensure <code>data/</code> directory has write permissions</li>
+                    <li>Check that .dat files are not corrupted</li>
+                    <li>Delete .dat files to reset data</li>
+                </ul>
+
+                <h3>Compilation Errors</h3>
+                <ul>
+                    <li>Verify Java version is 8 or higher</li>
+                    <li>Ensure all source files are in correct directories</li>
+                    <li>Check for missing imports</li>
+                </ul>
+
+                <h3>Runtime Issues</h3>
+                <ul>
+                    <li>Verify sample data is initialized on first run</li>
+                    <li>Check console output for error messages</li>
+                    <li>Ensure valid date format (yyyy-MM-dd) for outpass</li>
+                </ul>
+            </section>
+
+            <!-- Support Section -->
+            <section id="support">
+                <h2>License & Support</h2>
+                <p><strong>License:</strong> This project is created for educational purposes.</p>
+                <p><strong>Support:</strong> For issues or questions, refer to the code comments and documentation within each class.</p>
+            </section>
+
+            <footer>
+                <p>&copy; 2025 Hostel Management System. All rights reserved. | Educational Project</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.LoginController" styleClass="root-pane">
+    
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" 
+                   styleClass="login-scroll">
+            <VBox alignment="CENTER" spacing="15" styleClass="login-container">
+                <padding>
+                    <Insets top="30" right="40" bottom="30" left="40"/>
+                </padding>
+            
+            <!-- Logo Section -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="🏠" styleClass="logo-icon"/>
+                <Label text="Hostel Management System" styleClass="title-large"/>
+                <Label text="Manage your hostel operations efficiently" styleClass="subtitle"/>
+            </VBox>
+            
+            <!-- Tab Pane -->
+            <TabPane fx:id="loginTabPane" tabClosingPolicy="UNAVAILABLE" styleClass="login-tabs">
+                
+                <!-- Warden Login Tab -->
+                <Tab text="Warden Login">
+                    <VBox spacing="15" alignment="CENTER">
+                        <padding>
+                            <Insets top="20" right="25" bottom="20" left="25"/>
+                        </padding>
+                        
+                        <Label text="Warden Portal" styleClass="section-title"/>
+                        
+                        <VBox spacing="10" styleClass="form-group">
+                            <Label text="Username" styleClass="form-label"/>
+                            <TextField fx:id="wardenUsername" promptText="Enter username" 
+                                     text="warden" styleClass="text-field-custom"/>
+                        </VBox>
+                        
+                        <VBox spacing="10" styleClass="form-group">
+                            <Label text="Password" styleClass="form-label"/>
+                            <PasswordField fx:id="wardenPassword" promptText="Enter password" 
+                                         text="1234" styleClass="text-field-custom"/>
+                        </VBox>
+                        
+                        <Button text="Login as Warden" onAction="#handleWardenLogin" 
+                              styleClass="btn-primary" maxWidth="Infinity"/>
+                        
+                        <Label text="Default: warden / 1234" styleClass="hint-text"/>
+                    </VBox>
+                </Tab>
+                
+                <!-- Student Login Tab -->
+                <Tab text="Student Login">
+                    <VBox spacing="15" alignment="CENTER">
+                        <padding>
+                            <Insets top="20" right="25" bottom="20" left="25"/>
+                        </padding>
+                        
+                        <Label text="Student Portal" styleClass="section-title"/>
+                        
+                        <VBox spacing="10" styleClass="form-group">
+                            <Label text="Admission Number" styleClass="form-label"/>
+                            <TextField fx:id="studentAdmission" promptText="Enter admission number" 
+                                     text="ADM001" styleClass="text-field-custom"/>
+                        </VBox>
+                        
+                        <VBox spacing="10" styleClass="form-group">
+                            <Label text="Password" styleClass="form-label"/>
+                            <PasswordField fx:id="studentPassword" promptText="Enter password" 
+                                         text="pass123" styleClass="text-field-custom"/>
+                        </VBox>
+                        
+                        <Button text="Login as Student" onAction="#handleStudentLogin" 
+                              styleClass="btn-primary" maxWidth="Infinity"/>
+                        
+                        <Label text="Sample: ADM001 / pass123" styleClass="hint-text"/>
+                    </VBox>
+                </Tab>
+                
+            </TabPane>
+            
+            <Label fx:id="errorLabel" styleClass="error-label" visible="false"/>
+            
+        </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>
